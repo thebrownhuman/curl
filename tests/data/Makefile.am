@@ -2011,6 +2011,7 @@ TESTCASES = \
   test2640 \
   test2641 \
   test2642 \
+  test2656 \
   test2700 \
   test2701 \
   test2702 \

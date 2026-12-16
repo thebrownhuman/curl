@@ -244,7 +244,10 @@ static CURLcode doh_probe_run(struct Curl_easy *data,
   timediff_t timeout_ms;
   struct doh_request *doh_req;
   DOHcode d;
-  bool maybe_https = !curl_strnequal(url, STRCONST("http:"));
+  /* check for the scheme the same way the URL parser does, as "http:" not
+     followed by a slash is not a scheme and gets "https://" prepended */
+  bool maybe_https = (Curl_is_absolute_url(url, NULL, 0, TRUE) != 4) ||
+                     !curl_strnequal(url, STRCONST("http"));
 
   *pmid = UINT32_MAX;
 
